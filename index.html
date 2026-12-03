@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Digital Skill Development Platform | Team B11</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Simple Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-badge">Team B11</span>
+        <span>SkillPath</span>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#mvp">Try MVP</a>
+        <a href="#about">About</a>
+        <a href="#business">Business Model</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <p class="college-tag">NIET Greater Noida &bull; BTech CSE-AI/ML &bull; PBL Project (DMB0101)</p>
+      <h1>Smart Digital Skill Development Platform</h1>
+      <p class="subtitle">
+        Students have plenty of free courses online, but no clear direction.
+        Pick your goal, take a quick 5-question check, and get a step-by-step
+        learning roadmap with curated free resources.
+      </p>
+      <div class="sdg-badges">
+        <span class="badge sdg4">SDG 4: Quality Education</span>
+        <span class="badge sdg8">SDG 8: Decent Work &amp; Economic Growth</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#mvp" class="btn btn-primary">Try MVP 1 (AI/ML Roadmap)</a>
+        <a href="#about" class="btn btn-secondary">Read Project Overview</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive MVP 1 Section -->
+  <section id="mvp" class="section bg-light">
+    <div class="container">
+      <h2>MVP 1: AI/ML Learning Roadmap</h2>
+      <p class="section-desc">
+        Our first prototype focuses on <strong>AI/ML</strong>. Answer a quick 5-question skill check
+        to generate your 4-phase roadmap with prerequisite checkpoints, estimated hours, and free links.
+      </p>
+
+      <div class="mvp-box">
+        <!-- Step 1: Goal & Level -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="career-goal">Career Goal</label>
+            <select id="career-goal">
+              <option value="aiml">AI / ML Engineer (MVP 1)</option>
+              <option value="web" disabled>Web Developer (Coming Soon)</option>
+              <option value="data" disabled>Data Analyst (Coming Soon)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="skill-level">Current Level</label>
+            <select id="skill-level">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: 5-Question Skill Check -->
+        <div class="quiz-box">
+          <h3>Quick 5-Question Skill Check</h3>
+          <div class="quiz-item">
+            <p>1. Are you comfortable with basic Python syntax (loops, functions, lists)?</p>
+            <label><input type="radio" name="q1" value="yes" /> Yes</label>
+            <label><input type="radio" name="q1" value="no" checked /> No / Need a refresher</label>
+          </div>
+          <div class="quiz-item">
+            <p>2. Do you know basic Linear Algebra (vectors, matrices) &amp; Probability?</p>
+            <label><input type="radio" name="q2" value="yes" /> Yes</label>
+            <label><input type="radio" name="q2" value="no" checked /> No / Need a refresher</label>
+          </div>
+          <div class="quiz-item">
+            <p>3. Have you used NumPy or Pandas for handling data?</p>
+            <label><input type="radio" name="q3" value="yes" /> Yes</label>
+            <label><input type="radio" name="q3" value="no" checked /> No</label>
+          </div>
+          <div class="quiz-item">
+            <p>4. Do you understand supervised vs. unsupervised learning?</p>
+            <label><input type="radio" name="q4" value="yes" /> Yes</label>
+            <label><input type="radio" name="q4" value="no" checked /> No</label>
+          </div>
+          <div class="quiz-item">
+            <p>5. Have you built at least one small ML or coding project?</p>
+            <label><input type="radio" name="q5" value="yes" /> Yes</label>
+            <label><input type="radio" name="q5" value="no" checked /> No</label>
+          </div>
+          <button id="generate-btn" class="btn btn-primary">Generate My Roadmap</button>
+        </div>
+
+        <!-- Step 3: Generated Roadmap & Progress -->
+        <div id="roadmap-output" class="roadmap-output hidden">
+          <div class="progress-header">
+            <div>
+              <h3>Your 4-Phase AI/ML Roadmap</h3>
+              <p id="roadmap-summary" class="small-muted"></p>
+            </div>
+            <div class="progress-pill">
+              Progress: <span id="progress-text">0%</span>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+
+          <div id="phases-container" class="phases-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Problem & Solution -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>Project Overview</h2>
+      <div class="cards-3">
+        <div class="card">
+          <h3>The Problem</h3>
+          <p>
+            Students waste hours switching between random tutorials and playlists without
+            knowing what to learn next, what prerequisites they are missing, or what
+            employers actually want.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Our Solution</h3>
+          <p>
+            A learner-focused platform that generates a structured, 4-phase roadmap
+            using curated free public resources (like YouTube playlists and open courses)
+            with weekly milestones and progress tracking.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Validation (35 Students, 4 Mentors)</h3>
+          <p>
+            Tested with 35 engineering students and 4 mentors. Based on feedback, we added
+            <strong>estimated hours</strong>, <strong>weekly milestones</strong>, and
+            <strong>prerequisite checkpoints</strong> (like Linear Algebra).
+          </p>
+        </div>
+      </div>
+
+      <!-- Test Cases Table from Report -->
+      <div class="table-wrap">
+        <h3>Prototype Testing Results</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Method</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Roadmap clarity</td>
+              <td>Student rating</td>
+              <td>7.5 / 10</td>
+            </tr>
+            <tr>
+              <td>Navigation</td>
+              <td>Observed tasks</td>
+              <td>7 / 10</td>
+            </tr>
+            <tr>
+              <td>Link usefulness</td>
+              <td>Tester feedback</td>
+              <td>8 / 10</td>
+            </tr>
+            <tr>
+              <td>Broken links</td>
+              <td>Python link check</td>
+              <td>6 / 10</td>
+            </tr>
+            <tr>
+              <td>Prerequisite checkpoints</td>
+              <td>Mentor review</td>
+              <td>7 / 10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Model & Cost Estimation -->
+  <section id="business" class="section bg-light">
+    <div class="container">
+      <h2>Business Model &amp; First-Year Costs</h2>
+      <div class="cards-2">
+        <div class="card">
+          <h3>Revenue Streams</h3>
+          <ul class="simple-list">
+            <li><strong>Students:</strong> Basic roadmaps and progress tracking are <strong>Free</strong>.</li>
+            <li><strong>Mentor Reviews:</strong> ₹499 per reviewed roadmap (₹300 paid to mentor, ₹199 profit).</li>
+            <li><strong>College Subscriptions:</strong> ₹15,000 – ₹30,000 per college per year for placement cell dashboards.</li>
+            <li><strong>Referrals:</strong> Affiliate share on optional paid certifications.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>First 12 Months Cost Estimate (₹32,000)</h3>
+          <ul class="simple-list">
+            <li>Domain &amp; cloud hosting: <strong>₹2,500</strong></li>
+            <li>Dev tools, APIs &amp; cloud database: <strong>₹12,000</strong></li>
+            <li>Mentor review fees (30 reviews): <strong>₹9,000</strong></li>
+            <li>Marketing &amp; campus posters: <strong>₹5,000</strong></li>
+            <li>Link-checking tools: <strong>₹3,500</strong></li>
+          </ul>
+          <p class="small-muted">Bootstrapped by 5 team members (~₹6,400 each) with support from NIET IIC &amp; Incubation Centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="section">
+    <div class="container">
+      <h2>Team B11 &amp; Course Details</h2>
+      <p class="section-desc">
+        <strong>Course:</strong> Innovation and Entrepreneurship (DMB0101) &bull;
+        <strong>Faculty:</strong> Ms. Taanya Seth &bull;
+        <strong>Submission Date:</strong> 01-12-2026
+      </p>
+      <div class="team-grid">
+        <div class="team-card">
+          <h4>Ayush Lohia</h4>
+          <p>0261CSML028</p>
+        </div>
+        <div class="team-card">
+          <h4>Ayan Vaish</h4>
+          <p>0261CSML328</p>
+        </div>
+        <div class="team-card">
+          <h4>Ayush</h4>
+          <p>0261CSML106</p>
+        </div>
+        <div class="team-card">
+          <h4>Ayush Chand</h4>
+          <p>0261CSML408</p>
+        </div>
+        <div class="team-card">
+          <h4>Ayush Agrahari</h4>
+          <p>0261CSML319</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Smart Digital Skill Development Platform &bull; Team B11 &bull; NIET Greater Noida (BTech CSE-AI/ML)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
